@@ -90,3 +90,23 @@ Lalu buka URL yang muncul di terminal, biasanya:
 
 ### <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 10 18H2zM12 9v5m0 3v1"/></svg> Jangan buka `dist/index.html` dengan drag-and-drop ke browser
 Membuka file lewat protokol `file://` akan gagal (CORS / asset tidak termuat). Selalu sajikan `dist/` lewat HTTP, misalnya `npm run preview`, atau deploy ke hosting web.
+
+## Embed di Aplikasi Buku
+
+Simulasi bisa dimuat lewat `<iframe>` di dalam modal/dialog aplikasi host. Tombol **X** di pojok kanan atas halaman utama mengirim pesan ke window parent:
+
+```js
+{ type: 'close', source: 'detektif-digital-challenge' }
+```
+
+Host cukup mendengarkan pesan tersebut lalu menutup modal-nya:
+
+```js
+window.addEventListener('message', (event) => {
+  if (event.data?.type === 'close') {
+    closeSimulationModal(); // fungsi penutup modal milik host
+  }
+});
+```
+
+Jika simulasi dibuka langsung (bukan iframe), tombol X mencoba `window.close()`, yang hanya berhasil bila tab dibuka lewat `window.open`.

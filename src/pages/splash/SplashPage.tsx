@@ -3,6 +3,7 @@ import logoPusbuk from '../../../assets/logo-jenama.webp?v2';
 import bgJudul from '../../../assets/background judul.webp';
 import { InteractiveGridBg } from '../../components/InteractiveGridBg';
 import { AudioToggle } from '../../components/AudioToggle';
+import { CloseSimulationButton } from '../../components/CloseSimulationButton';
 
 interface SplashPageProps {
   onStart: () => void;
@@ -32,12 +33,13 @@ export function SplashPage({ onStart, isMuted, onToggleAudio }: SplashPageProps)
       </div>
 
       {/* Top Right: Mute / Unmute Button */}
-      <div id="splash-audio-toggle" className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 shrink-0">
+      <div id="splash-audio-toggle" className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 shrink-0 flex items-center gap-2 md:gap-3">
         <AudioToggle
           id="splash-audio-button"
           isMuted={isMuted}
           onToggle={onToggleAudio}
         />
+        <CloseSimulationButton />
       </div>
 
       <div id="splash-content" className="relative z-30 w-full flex flex-col items-center px-4 pb-[16vh] md:pb-[18vh]  pt-[20vh] md:pt-[24vh]">
